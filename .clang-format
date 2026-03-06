@@ -1,0 +1,31 @@
+---
+Language:        Cpp
+BasedOnStyle:  Google
+IndentWidth:     4
+PointerAlignment: Left
+AccessModifierOffset: -4
+BreakBeforeBraces: Allman
+
+SortIncludes: Never
+ColumnLimit:     120
+ReflowComments:  IndentOnly
+BinPackArguments: true
+BreakStringLiterals: false
+BreakBeforeBinaryOperators: NonAssignment
+
+AllowShortBlocksOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: None
+AllowShortLoopsOnASingleLine: false
+
+IndentCaseLabels: false
+NamespaceIndentation: None
+
+AlignTrailingComments: true
+AlignOperands: true
+AlignAfterOpenBracket: BlockIndent
+
+PackConstructorInitializers: Never
+...

@@ -1,0 +1,10 @@
+build/
+# sdkconfig
+sdkconfig.old
+
+cmake-build-debug/
+.idea/
+.vscode/
+managed_components/
+vendor-docs/
+local-dev/

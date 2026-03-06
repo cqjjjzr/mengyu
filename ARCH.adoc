@@ -1,0 +1,161 @@
+= mengyu
+
+== Hardware Configuration
+
+=== GPIO Assignment
+
+[cols="1,3,3"]
+|===
+|GPIO Port|I/O Mode|Purpose
+
+|0
+|Output, OpenDrain (Pull Up)
+|I2C SCL
+
+|1
+|Output, PushPull
+|SPI MOSI
+
+|2
+|Input / Output, OpenDrain (Pull Up)
+|I2C SDA / Strapping
+
+|3
+|Output, PushPull
+|UART1 TXD
+
+|4
+|Output, PushPull
+|SDC CS
+
+|5
+|Output, PushPull
+|EPC DC
+
+|6
+|Output, PushPull
+|SPI CLK
+
+|7
+|Input
+|SPI MISO
+
+|8
+|Input (Pull Up)
+|GPIO INT / Strapping Boot Mode
+
+|9
+|Input / Output PushPull (Pull Up)
+|EPD CS / Strapping Boot Mode
+
+|10
+|Input
+|UART1 RXD
+|===
+
+=== GPIO Assignment Extension (Extra IO via TCA9535, I2C)
+
+[cols="1,3,3"]
+|===
+|GPIO Port (octal) |I/O Mode|Purpose
+
+|0
+|NC
+|N/A
+
+|1
+|Input (Pull Up)
+|BTN 1
+
+|2
+|Input (Pull Up)
+|BTN 2
+
+|3
+|Input (Pull Up)
+|BTN 3
+
+|4
+|Input (Pull Up)
+|BTN 4
+
+|5
+|Output, PushPull (Pull Down)
+|SDC PWRCTL
+
+|6
+|Output, PushPull (Pull Down)
+|EPD PWRCTL
+
+|7
+|Output, PushPull
+|EPD RST
+
+|10
+|Output, PushPull
+|GNSS0 RST
+
+|11
+|Input
+|SDC PRESENT
+
+|12
+|Output, PushPull (Pull Down)
+|GNSS0_PWRCTL
+
+|13
+|Output, PushPull (Pull Down)
+|GNSS1_PWRCTL
+
+|16
+|Input
+|EPD BUSY
+|===
+
+== Periphrals & I/O Drivers
+
+* UART 0 / Built-in JTAG: PC, Debug Log
+* UART 1 (selected via config in internal SPI Flash): GNSS 0 / GNSS 1
++
+When GNSS x is enabled, it is powered on via GNSSx_PWRCTL and GNSS_CS is set to x, while GNSS(1-x)_PWRCTL is pulled low.
+* SPI 0: Internal SPI Flash
+* SPI 1 (selected via CS): EPD, MicroSD
++
+MicroSD has SDC_PRESENT to check the presence of the SD card, and the card should be powered only after it is present, with initiazation sequence executed afterwards.
+* I2C: I/O Extension IC (addr = 0100001), Power Monitor (addr = 1000000)
+
+== Boot Sequence
+
+* Configure Ports & Interrupts & IO MUX
+* Enable I2C and SPI Bus
+* Configure IO Chip
+* Configure Power Monitor
+* Configure SPI Flash & Read Configuration
+* Setup GNSS CS
+* Peripheral Power ON
+* Configure Display
+* Configure UI
+* Configure GNSS
+* Configure Micro SD
+
+== UI Pages
+
+- Splash Screen: Starting
+- Default Screen
+- Connect Screen
+
+== Tasks
+
+在启动结束后应该在运行的 Tasks:
+
+* Idle
+* GPIO Input Handler
+* Display / UI
+* Micro SD
+* Power Monitor
+* GNSS UART Handler
+
+在进行传输时可能运行的 Tasks:
+
+* BLE Task
+* WLAN Task

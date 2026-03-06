@@ -1,0 +1,29 @@
+idf_component_register(
+        SRCS
+        "main.cpp"
+        "io.cpp"
+        "ina3221.cpp"
+        "tca9535.cpp"
+        "ui.cpp"
+        "epd.cpp"
+        "conf_storage.cpp"
+        "sdcard.cpp"
+        "uart_app.cpp"
+        "gnss.cpp"
+        "gnss_lc29h.cpp"
+        "gnss_ubloxm10.cpp"
+        "pm.cpp"
+        "ble.cpp"
+
+        "img_dsc_battery.c"
+        "img_dsc_bluetooth.c"
+        "img_dsc_bolt.c"
+        "img_dsc_floppy.c"
+        "img_dsc_microchip.c"
+        "img_dsc_satellite.c"
+        "img_dsc_sdcard.c"
+        INCLUDE_DIRS
+        "."
+        "../external"
+        REQUIRES sdmmc fatfs nvs_flash esp_driver_i2c esp_driver_uart esp_driver_spi bt
+)
